@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=NDI Viewer
+Exec=/usr/bin/ndiViewer
+Icon=video-x-generic
+Type=Application
+Categories=AudioVideo;Video;
+Terminal=false

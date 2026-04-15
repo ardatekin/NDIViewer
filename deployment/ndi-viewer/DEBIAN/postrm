@@ -1,0 +1,4 @@
+#!/bin/bash
+rm -f /etc/ld.so.conf.d/ndi-viewer.conf
+rm -f /etc/profile.d/ndi-viewer.sh
+ldconfig

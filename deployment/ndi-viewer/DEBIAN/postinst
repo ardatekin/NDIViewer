@@ -1,0 +1,22 @@
+#!/bin/bash
+
+echo "🔧 Post-install: configuring NDI Viewer..."
+
+# Ensure executable permissions
+chmod +x /usr/bin/ndiViewer
+
+# Register custom library path with the dynamic linker
+echo "/usr/lib/ndi-viewer" > /etc/ld.so.conf.d/ndi-viewer.conf
+ldconfig
+
+# Ensure QT_QPA_PLATFORM is xcb (Wayland often fails)
+echo 'export QT_QPA_PLATFORM=xcb' >> /etc/profile.d/ndi-viewer.sh
+
+# Set Qt plugin path globally so ndiViewer can find libqxcb.so
+cat <<EOF > /etc/profile.d/ndi-viewer.sh
+export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/ndi-viewer/platforms
+export QT_QPA_PLATFORM=xcb
+EOF
+chmod +x /etc/profile.d/ndi-viewer.sh
+
+echo "✅ NDI Viewer installed. Please re-login or restart to apply plugin path if needed."

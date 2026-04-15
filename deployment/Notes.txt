@@ -1,0 +1,55 @@
+What's Inside (DEB package)
+-------------------------------
+1. DEBIAN/control — Package metadata
+2. DEBIAN/postinst, prerm, postrm — Lifecycle scripts
+3. usr/bin/ — Put your ndiViewer binary here
+cp /home/arda/PROJECTS/NDIViewer/build/ndiViewer /home/arda/PROJECTS/NDIViewer/deployment/ndi-viewer/usr/bin/
+
+4. usr/lib/ndi-viewer/ — Place your Qt .so.6 and libndi.so.6 files here   <- Files are /home/arda/Qt/6.8.2/gcc_64/lib/*
+cp /home/arda/Qt/6.8.2/gcc_64/lib/libQt6{Core,Gui,Widgets,Multimedia,Network,DBus,XcbQpa}.so.6 \
+   /home/arda/Qt/6.8.2/gcc_64/lib/libicu*.so.73 \
+   /home/arda/PROJECTS/NDIViewer/NDI/lib/x86_64-linux-gnu/libndi.so.6 \
+   /home/arda/PROJECTS/NDIViewer/deployment/ndi-viewer/usr/lib/ndi-viewer/
+
+cp -r /home/arda/Qt/6.8.2/gcc_64/plugins/platforms /home/arda/PROJECTS/NDIViewer/deployment/ndi-viewer/usr/lib/ndi-viewer/
+rm /home/arda/PROJECTS/NDIViewer/deployment/ndi-viewer/usr/lib/ndi-viewer/platforms/libqwayland*.so
+
+
+5. usr/share/applications/ndi-viewer.desktop — GNOME/KDE launcher
+6. README.txt — Quick guide
+
+
+Versioning
+-----------
+ndi-viewer — package name
+1.0 — version (you increment this for feature releases)
+-1 — Debian revision number (increment for packaging fixes)
+amd64 — 64-bit architecture
+
+
+How to Build
+---------------
+cd /home/arda/PROJECTS/NDIViewer/deployment
+dpkg-deb --build ndi-viewer
+dpkg-deb -Zgzip --build ndi-viewer      <- Zgzip allow to compress the files inside deb
+
+or Ideally run the build-deb.sh script to add the version info into filename    <-- Best way, use this one 
+./build-deb.sh
+
+
+Install
+--------
+sudo apt install ./ndi-viewer_1.0-1_amd64.deb
+
+Install Iteration
+-----------------
+sudo apt install ./ndi-viewer_1.1-1_amd64.deb
+
+Check Installed Version
+------------------------
+dpkg -l | grep ndi-viewer
+
+Uninstall
+----------
+sudo apt purge ndi-viewer
+

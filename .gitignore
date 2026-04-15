@@ -1,0 +1,41 @@
+# Build output
+build/
+
+# NDI SDK binaries (large, subject to NDI license — not redistributable)
+# Headers and docs are kept for reference
+NDI/lib/
+NDI/bin/
+
+# NDI Free Audio installer
+NDIFreeAudio/
+
+# Deployment staging: generated binaries and bundled .so files
+# (reproduced by build-deb.sh before packaging — not versioned)
+deployment/ndi-viewer/usr/bin/
+deployment/ndi-viewer/usr/lib/
+
+# Generated .deb packages
+deployment/*.deb
+*.deb
+
+# Qt MOC / UIC generated files (reproduced at build time)
+*_autogen/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# IDE files
+.vscode/
+*.user
+.clangd/
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
